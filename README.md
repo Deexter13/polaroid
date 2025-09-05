@@ -271,11 +271,11 @@
             const name = event.target.dataset.name;
             selectedOffer = { price, name };
             
-            orderDetails.textContent = Offre : ${selectedOffer.name};
-            orderTotal.textContent = Prix : ${selectedOffer.price} fr;
+            orderDetails.textContent = `Offre : ${selectedOffer.name}`;
+            orderTotal.textContent = `Prix : ${selectedOffer.price} fr`;
 
             if(selectedOffer.name.includes("Plastifiée")) {
-                orderTotal.textContent = Prix par photo : ${selectedOffer.price} fr;
+                orderTotal.textContent = `Prix par photo : ${selectedOffer.price} fr`;
             }
             
             showPage('order-form-page');
@@ -286,7 +286,7 @@
         selectedPhotosCount = event.target.files.length;
         if(selectedOffer.name.includes("Plastifiée")) {
             totalOrderAmount = selectedPhotosCount * selectedOffer.price;
-            orderTotal.textContent = Prix total pour ${selectedPhotosCount} photo(s) : ${totalOrderAmount} fr;
+            orderTotal.textContent = `Prix total pour ${selectedPhotosCount} photo(s) : ${totalOrderAmount} fr`;
         } else {
             totalOrderAmount = selectedOffer.price;
         }
@@ -314,7 +314,7 @@
         } else {
             const expectedCount = photoCounts[selectedOffer.name];
             if (selectedPhotosCount !== expectedCount) {
-                showAlert(Veuillez sélectionner exactement ${expectedCount} photos pour le ${selectedOffer.name}.);
+                showAlert(`Veuillez sélectionner exactement ${expectedCount} photos pour le ${selectedOffer.name}.`);
                 return;
             }
         }
@@ -328,7 +328,7 @@
 
         // Générer le contenu de la facture
         const orderNumber = Math.floor(Math.random() * 1000000);
-        const transactionNumber = WAVE${Math.floor(Math.random() * 1000000000)};
+        const transactionNumber = `WAVE${Math.floor(Math.random() * 1000000000)}`;
 
         invoiceDetails.innerHTML = `
             <p><strong>Numéro de commande :</strong> #${orderNumber}</p>
@@ -346,9 +346,9 @@
 
         // Construire le message WhatsApp
         const whatsappMessage = encodeURIComponent(
-            Bonjour Hermann deexter, ma commande est la #${orderNumber}. Voici la capture de mon dépôt pour le traitement.
+            `Bonjour Hermann deexter, ma commande est la #${orderNumber}. Voici la capture de mon dépôt pour le traitement.`
         );
-        whatsappLink.href = https://wa.me/${whatsappNumber}?text=${whatsappMessage};
+        whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
         
         showPage('invoice-page');
     });
